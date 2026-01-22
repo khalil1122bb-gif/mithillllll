@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Mithil</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --bg-dark: #0c0a09;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Outfit', sans-serif;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-dark);
+            overflow: hidden;
+            font-family: var(--font-sans);
+            color: #f3f4f6;
+        }
+
+        .aurora-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .aurora-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: breathe 10s infinite alternate;
+        }
+
+        .blob-1 { width: 50vw; height: 50vw; background: #ec4899; top: -10%; left: -10%; }
+        .blob-2 { width: 60vw; height: 60vw; background: #9333ea; bottom: -10%; right: -10%; }
+        .blob-3 { width: 40vw; height: 40vw; background: #38bdf8; top: 40%; left: 40%; }
+
+        @keyframes breathe {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        #heart-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .glass-card {
+            background: rgba(20,20,20,0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        h1, h2 {
+            font-family: var(--font-serif);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #fff, #fbcfe8, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #ec4899, #ef4444);
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+        }
+
+        #main-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .step-wrapper {
+            display: none;
+            opacity: 0;
+            text-align: center;
+        }
+
+        .step-wrapper.active {
+            display: flex;
+            opacity: 1;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .polaroid-container {
+            width: 280px;
+            height: 340px;
+            perspective: 1000px;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 15px 15px 60px;
+            transform: rotate(-3deg);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .polaroid-caption {
+            margin-top: 10px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .emoji-lg {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Background -->
+<div class="aurora-container">
+    <div class="aurora-blob blob-1"></div>
+    <div class="aurora-blob blob-2"></div>
+    <div class="aurora-blob blob-3"></div>
+</div>
+
+<canvas id="heart-canvas"></canvas>
+
+<div id="main-container">
+
+    <!-- Step 1 -->
+    <div class="step-wrapper active glass-card rounded-3xl p-10" id="step-1">
+        <div class="emoji-lg">❤️</div>
+        <h1 class="text-4xl font-bold text-gradient mb-4">Hey Beautiful,</h1>
+        <p class="mb-6">I made something special just for you.</p>
+        <button class="btn-primary px-8 py-3 rounded-full text-white" onclick="nextStep(2)">Let's Begin</button>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step-wrapper glass-card rounded-3xl p-10" id="step-2">
+        <div class="emoji-lg">🎉</div>
+        <h1 class="text-4xl font-bold text-gradient mb-4">Happy Birthday!</h1>
+        <p class="mb-6">You make the world brighter just by being in it.</p>
+        <button class="btn-primary px-8 py-3 rounded-full text-white" onclick="nextStep(3)">Next</button>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step-wrapper glass-card rounded-3xl p-10" id="step-3">
+        <h2 class="text-3xl font-bold text-gradient mb-6">That One Memory 💖</h2>
+
+        <div class="polaroid-container mb-6">
+            <div class="polaroid">
+                <!-- IMAGE PATH (METHOD 3) -->
+                <img src="images/mithil.jpg" alt="Mithil">
+                <div class="polaroid-caption">Our Favorite Moment</div>
+            </div>
+        </div>
+
+        <p class="mb-6">Every moment with you feels magical.</p>
+        <button class="btn-primary px-8 py-3 rounded-full text-white" onclick="nextStep(4)">Final Surprise</button>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step-wrapper glass-card rounded-3xl p-10" id="step-4">
+        <div class="emoji-lg">🎂</div>
+        <h1 class="text-4xl font-bold text-gradient mb-4">Happy Birthday, Mithil ❤️</h1>
+        <p class="mb-6">May your life be filled with love, happiness, and success.</p>
+        <button class="btn-primary px-8 py-3 rounded-full text-white" onclick="celebrate()">Celebrate 🎉</button>
+    </div>
+
+</div>
+
+<script>
+let currentStep = 1;
+function nextStep(step) {
+    document.getElementById(`step-${currentStep}`).classList.remove("active");
+    document.getElementById(`step-${step}`).classList.add("active");
+    currentStep = step;
+}
+
+function celebrate() {
+    confetti({
+        particleCount: 200,
+        spread: 360,
+        origin: { y: 0.6 }
+    });
+}
+</script>
+
+</body>
+</html>
